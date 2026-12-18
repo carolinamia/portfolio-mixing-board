@@ -4,98 +4,119 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Sound Board</title>
+<title>Audio Mixer</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Passion+One:wght@400;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Passion+One:wght@700;900&display=swap');
 
 :root {
-  --pink: #f28bcB;
+  --bg: #111019;
+  --panel: #1b1925;
+  --pink: #f28bcb;
   --lime: #c5f477;
   --blue: #91aaff;
-  --bg: #111019;
-  --panel: #1c1a28;
-  --muted: #a6a1b5;
+  --muted: #777287;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  padding: 28px 18px;
-  background: var(--bg);
+  padding: 24px 14px;
+  background: transparent;
   color: white;
   font-family: 'DM Sans', sans-serif;
 }
 
-.board {
-  max-width: 850px;
+.console {
+  max-width: 900px;
   margin: auto;
-  padding: 28px;
-  border: 1px solid #383447;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #201d2d, #15131f);
-  box-shadow: 0 18px 55px #0007;
+  padding: 20px 16px 16px;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #252231, #17151f);
+  border: 1px solid #3c3749;
+  box-shadow: 0 15px 45px #0006, inset 0 1px #ffffff0d;
 }
 
-.topline {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-h1 {
-  margin: 0;
-  font: 900 clamp(36px, 7vw, 62px)/.95 'Passion One', sans-serif;
-  letter-spacing: 1px;
-}
-
-.live {
-  color: var(--lime);
-  border: 1px solid #52653a;
-  border-radius: 30px;
-  padding: 7px 12px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.subtitle {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin: 13px 0 28px;
-}
-
-.faders {
+.channels {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
+  gap: 9px;
 }
 
 .channel {
+  --accent: var(--pink);
+  position: relative;
   min-width: 0;
-  padding: 15px 7px 13px;
-  border-radius: 13px;
-  background: #12111b;
-  border: 1px solid #302c3e;
+  padding: 13px 5px 12px;
   text-align: center;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #17151f, #201d2a);
+  border: 1px solid #393447;
+  box-shadow: inset 0 2px 7px #0005;
 }
 
-.number {
-  color: #777187;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
+.channel:nth-child(2),
+.channel:nth-child(5) { --accent: var(--lime); }
+
+.channel:nth-child(3),
+.channel:nth-child(6) { --accent: var(--blue); }
+
+.ch-number {
+  color: #817b91;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
 }
 
-.track {
-  height: 185px;
-  margin: 13px auto 12px;
+.control-area {
+  height: 205px;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.meter {
+  height: 165px;
+  width: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+}
+
+.led {
+  width: 9px;
+  flex: 1;
+  border-radius: 3px;
+  background: #393543;
+  box-shadow: inset 0 1px 2px #0008;
+  transition: background .12s, box-shadow .12s;
+}
+
+.led.on {
+  background: var(--led-color);
+  box-shadow: 0 0 7px var(--led-color), 0 0 13px color-mix(in srgb, var(--led-color), transparent 45%);
+}
+
+.slider-wrap {
+  height: 185px;
+  width: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.slider-wrap::before {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 177px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #09080e, #494354, #111019);
+  box-shadow: 0 0 0 1px #ffffff10;
 }
 
 input[type="range"] {
@@ -103,209 +124,167 @@ input[type="range"] {
   -webkit-appearance: none;
   writing-mode: vertical-lr;
   direction: rtl;
-  width: 32px;
-  height: 175px;
-  margin: 0;
+  width: 35px;
+  height: 180px;
+  position: relative;
+  z-index: 2;
   background: transparent;
   cursor: grab;
   touch-action: pan-x;
+  margin: 0;
 }
 
 input[type="range"]:active { cursor: grabbing; }
 
 input[type="range"]::-webkit-slider-runnable-track {
   width: 5px;
-  background: #494456;
-  border-radius: 10px;
+  background: transparent;
 }
 
 input[type="range"]::-moz-range-track {
   width: 5px;
-  background: #494456;
-  border-radius: 10px;
+  background: transparent;
 }
 
 input[type="range"]::-webkit-slider-thumb {
   appearance: none;
   -webkit-appearance: none;
-  width: 30px;
-  height: 17px;
+  width: 31px;
+  height: 18px;
   border-radius: 5px;
-  background: var(--accent);
-  border: 2px solid #fff;
-  box-shadow: 0 0 13px color-mix(in srgb, var(--accent), transparent 45%);
+  background: linear-gradient(180deg, #fff, var(--accent) 40%, color-mix(in srgb, var(--accent), #000 20%));
+  border: 1px solid #ffffff;
+  box-shadow: 0 2px 5px #0009, 0 0 12px color-mix(in srgb, var(--accent), transparent 45%);
 }
 
 input[type="range"]::-moz-range-thumb {
-  width: 26px;
-  height: 13px;
+  width: 29px;
+  height: 16px;
   border-radius: 5px;
-  background: var(--accent);
-  border: 2px solid #fff;
-  box-shadow: 0 0 13px color-mix(in srgb, var(--accent), transparent 45%);
+  background: linear-gradient(180deg, #fff, var(--accent) 40%, color-mix(in srgb, var(--accent), #000 20%));
+  border: 1px solid #fff;
+  box-shadow: 0 2px 5px #0009, 0 0 12px color-mix(in srgb, var(--accent), transparent 45%);
 }
 
 .channel-name {
   display: block;
-  min-height: 30px;
-  font-size: 10px;
+  color: #eeeaf5;
+  font-size: clamp(8px, 1.3vw, 11px);
   font-weight: 800;
-  letter-spacing: .7px;
-  line-height: 1.3;
+  letter-spacing: .4px;
+  line-height: 1.2;
+  min-height: 27px;
   overflow-wrap: anywhere;
 }
 
-.value {
-  margin-top: 7px;
+.channel-value {
+  display: inline-block;
+  margin-top: 5px;
   color: var(--accent);
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
-.readout {
-  margin-top: 22px;
-  padding: 17px 19px;
-  background: #111019;
-  border: 1px solid #383447;
-  border-radius: 12px;
+.indicator {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 10px;
 }
 
-.readout-label {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 2px;
-  font-weight: 700;
+.indicator span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #454151;
 }
 
-#activeName {
-  color: var(--lime);
-  font: 700 25px 'Passion One', sans-serif;
-  margin-top: 4px;
+.indicator span:first-child {
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
 }
 
-#activeValue {
-  font-size: 24px;
-  font-weight: 800;
-  color: white;
-  font-variant-numeric: tabular-nums;
-}
-
-.bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: 18px;
-  flex-wrap: wrap;
-}
-
-.hint {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-button {
-  border: 1px solid #50495e;
-  background: #292536;
-  color: white;
-  border-radius: 30px;
-  padding: 9px 15px;
-  font: 700 11px 'DM Sans', sans-serif;
-  cursor: pointer;
-}
-
-button:hover { border-color: var(--pink); color: var(--pink); }
-
-@media (max-width: 560px) {
-  body { padding: 12px 8px; }
-  .board { padding: 17px 10px; }
-  .faders { gap: 5px; }
-  .channel { padding: 12px 2px; }
-  .track { height: 155px; }
-  input[type="range"] { height: 145px; }
-  .channel-name { font-size: 8px; }
-  .number { font-size: 8px; }
-  .value { font-size: 11px; }
+@media (max-width: 520px) {
+  body { padding: 12px 3px; }
+  .console { padding: 12px 5px; }
+  .channels { gap: 4px; }
+  .channel { padding: 11px 2px; }
+  .control-area { gap: 4px; height: 175px; }
+  .meter { height: 140px; width: 8px; }
+  .led { width: 7px; }
+  .slider-wrap { height: 160px; width: 29px; }
+  .slider-wrap::before { height: 153px; }
+  input[type="range"] { height: 155px; width: 29px; }
+  input[type="range"]::-webkit-slider-thumb {
+    width: 26px;
+    height: 16px;
+  }
+  .channel-name { font-size: 7px; }
 }
 </style>
 </head>
 <body>
-<main class="board">
-  <div class="topline">
-    <h1>THE SOUND BOARD</h1>
-    <span class="live">● LIVE MIX</span>
-  </div>
-  <p class="subtitle">A FEW OF THE THINGS I'M HERE FOR</p>
-
-  <section class="faders" id="faders"></section>
-
-  <section class="readout" aria-live="polite">
-    <div>
-      <div class="readout-label">NOW MIXING</div>
-      <div id="activeName">EVENTS</div>
-    </div>
-    <div id="activeValue">78%</div>
-  </section>
-
-  <div class="bottom">
-    <span class="hint">DRAG THE FADERS · FIND YOUR FREQUENCY</span>
-    <button id="reset">RESET MIX ↺</button>
-  </div>
-</main>
+<div class="console">
+  <div class="channels" id="channels"></div>
+</div>
 
 <script>
-const channels = [
-  { name: "EVENTS", value: 78, color: "#f28bcb" },
-  { name: "TOURING", value: 62, color: "#c5f477" },
-  { name: "FESTIVALS", value: 88, color: "#91aaff" },
-  { name: "SOCIAL", value: 48, color: "#f28bcb" },
-  { name: "PROMOS", value: 72, color: "#c5f477" },
-  { name: "EXPERIENTIAL", value: 92, color: "#91aaff" }
+const data = [
+  {name:"EVENTS", value:78},
+  {name:"TOURING", value:62},
+  {name:"FESTIVALS", value:88},
+  {name:"SOCIAL", value:48},
+  {name:"PROMOS", value:72},
+  {name:"EXPERIENTIAL", value:92}
 ];
 
-const container = document.getElementById("faders");
+const colors = ["#f28bcb","#c5f477","#91aaff",
+                "#f28bcb","#c5f477","#91aaff"];
 
-channels.forEach((channel, index) => {
-  const item = document.createElement("div");
-  item.className = "channel";
-  item.innerHTML = `
-    <div class="number">CH 0${index + 1}</div>
-    <div class="track">
-      <input type="range" min="0" max="100" value="${channel.value}"
-        aria-label="${channel.name} fader"
-        style="--accent:${channel.color}">
+const container = document.getElementById("channels");
+
+data.forEach((item, i) => {
+  const channel = document.createElement("div");
+  channel.className = "channel";
+  channel.style.setProperty("--accent", colors[i]);
+
+  channel.innerHTML = `
+    <div class="ch-number">CH 0${i+1}</div>
+    <div class="control-area">
+      <div class="meter" aria-hidden="true">
+        ${Array.from({length:14}, () => '<span class="led"></span>').join("")}
+      </div>
+      <div class="slider-wrap">
+        <input type="range" min="0" max="100" value="${item.value}"
+          aria-label="${item.name} volume fader">
+      </div>
     </div>
-    <span class="channel-name">${channel.name}</span>
-    <div class="value">${channel.value}%</div>
+    <span class="channel-name">${item.name}</span>
+    <span class="channel-value">${item.value}</span>
+    <div class="indicator"><span></span><span></span><span></span></div>
   `;
 
-  const slider = item.querySelector("input");
-  const value = item.querySelector(".value");
+  const slider = channel.querySelector("input");
+  const leds = [...channel.querySelectorAll(".led")];
+  const value = channel.querySelector(".channel-value");
 
-  slider.addEventListener("input", () => {
-    value.textContent = slider.value + "%";
-    document.getElementById("activeName").textContent = channel.name;
-    document.getElementById("activeValue").textContent = slider.value + "%";
-  });
+  function update() {
+    const amount = Number(slider.value);
+    const lit = Math.round(amount / 100 * leds.length);
 
-  slider.addEventListener("pointerdown", () => {
-    document.getElementById("activeName").textContent = channel.name;
-  });
+    leds.forEach((led, index) => {
+      const active = index >= leds.length - lit;
+      led.classList.toggle("on", active);
+      led.style.setProperty("--led-color", colors[i]);
+    });
 
-  container.appendChild(item);
-});
+    value.textContent = amount;
+  }
 
-document.getElementById("reset").addEventListener("click", () => {
-  document.querySelectorAll('input[type="range"]').forEach((slider, index) => {
-    slider.value = channels[index].value;
-    slider.dispatchEvent(new Event("input"));
-  });
+  slider.addEventListener("input", update);
+  update();
+  container.appendChild(channel);
 });
 </script>
 </body>
