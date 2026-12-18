@@ -5,54 +5,68 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Audio Mixer</title>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Passion+One:wght@700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&display=swap');
 
 :root {
-  --bg: #111019;
-  --panel: #1b1925;
-  --pink: #f28bcb;
-  --lime: #c5f477;
-  --blue: #91aaff;
-  --muted: #777287;
+  --navy: #080F26;
+  --pink: #FF83D1;
+  --lime: #C5F477;
+  --blue: #83B5FF;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  padding: 24px 14px;
+  padding: 18px 10px;
   background: transparent;
-  color: white;
   font-family: 'DM Sans', sans-serif;
+  color: white;
 }
 
 .console {
   max-width: 900px;
   margin: auto;
-  padding: 20px 16px 16px;
-  border-radius: 19px;
-  background: linear-gradient(145deg, #252231, #17151f);
-  border: 1px solid #3c3749;
-  box-shadow: 0 15px 45px #0006, inset 0 1px #ffffff0d;
+  padding: 20px 15px;
+  border-radius: 22px;
+
+  /* Crystalized midnight-blue glass */
+  background:
+    radial-gradient(ellipse at 15% 0%, #496a9b38, transparent 48%),
+    radial-gradient(ellipse at 90% 100%, #7965bd20, transparent 45%),
+    linear-gradient(135deg, #203456c9, #101d38e8 55%, #152744d9);
+
+  border: 1px solid #8ca8d74d;
+
+  box-shadow:
+    inset 0 1px 2px #ffffff30,
+    inset 0 -10px 30px #030a1d70,
+    0 15px 45px #0005;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .channels {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 9px;
+  gap: 10px;
 }
 
 .channel {
   --accent: var(--pink);
-  position: relative;
   min-width: 0;
-  padding: 13px 5px 12px;
+  padding: 13px 4px 12px;
+  border-radius: 13px;
   text-align: center;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #17151f, #201d2a);
-  border: 1px solid #393447;
-  box-shadow: inset 0 2px 7px #0005;
+
+  background: linear-gradient(145deg, #ffffff0e, #ffffff03);
+  border: 1px solid #b8c9ed24;
+  box-shadow:
+    inset 0 1px 1px #ffffff12,
+    0 5px 15px #02091c38;
 }
 
 .channel:nth-child(2),
@@ -62,7 +76,7 @@ body {
 .channel:nth-child(6) { --accent: var(--blue); }
 
 .ch-number {
-  color: #817b91;
+  color: #a5b6d5;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -73,7 +87,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
   margin: 8px 0;
 }
 
@@ -90,15 +104,23 @@ body {
   width: 9px;
   flex: 1;
   border-radius: 3px;
-  background: #393543;
-  box-shadow: inset 0 1px 2px #0008;
-  transition: background .12s, box-shadow .12s;
+  background: #25334f;
+  opacity: .35;
+  transition: opacity .2s, box-shadow .2s;
 }
 
 .led.on {
-  background: var(--led-color);
-  box-shadow: 0 0 7px var(--led-color), 0 0 13px color-mix(in srgb, var(--led-color), transparent 45%);
+  opacity: 1;
+  box-shadow: 0 0 7px currentColor, 0 0 15px currentColor;
 }
+
+/* Continuously moving, multicolored LEDs */
+.led:nth-child(6n + 1).on { color: #FF83D1; background: #FF83D1; }
+.led:nth-child(6n + 2).on { color: #B88AFF; background: #B88AFF; }
+.led:nth-child(6n + 3).on { color: #83B5FF; background: #83B5FF; }
+.led:nth-child(6n + 4).on { color: #65E9E0; background: #65E9E0; }
+.led:nth-child(6n + 5).on { color: #C5F477; background: #C5F477; }
+.led:nth-child(6n).on { color: #FFE28A; background: #FFE28A; }
 
 .slider-wrap {
   height: 185px;
@@ -115,8 +137,8 @@ body {
   width: 7px;
   height: 177px;
   border-radius: 8px;
-  background: linear-gradient(90deg, #09080e, #494354, #111019);
-  box-shadow: 0 0 0 1px #ffffff10;
+  background: linear-gradient(90deg, #050b19, #536887, #111d36);
+  box-shadow: 0 0 0 1px #ffffff20;
 }
 
 input[type="range"] {
@@ -150,25 +172,25 @@ input[type="range"]::-webkit-slider-thumb {
   appearance: none;
   -webkit-appearance: none;
   width: 31px;
-  height: 18px;
+  height: 19px;
   border-radius: 5px;
-  background: linear-gradient(180deg, #fff, var(--accent) 40%, color-mix(in srgb, var(--accent), #000 20%));
+  background: linear-gradient(180deg, #ffffff, var(--accent) 48%, #9b78c8);
   border: 1px solid #ffffff;
-  box-shadow: 0 2px 5px #0009, 0 0 12px color-mix(in srgb, var(--accent), transparent 45%);
+  box-shadow: 0 2px 6px #0008, 0 0 15px var(--accent);
 }
 
 input[type="range"]::-moz-range-thumb {
   width: 29px;
-  height: 16px;
+  height: 17px;
   border-radius: 5px;
-  background: linear-gradient(180deg, #fff, var(--accent) 40%, color-mix(in srgb, var(--accent), #000 20%));
-  border: 1px solid #fff;
-  box-shadow: 0 2px 5px #0009, 0 0 12px color-mix(in srgb, var(--accent), transparent 45%);
+  background: linear-gradient(180deg, #ffffff, var(--accent) 48%, #9b78c8);
+  border: 1px solid #ffffff;
+  box-shadow: 0 2px 6px #0008, 0 0 15px var(--accent);
 }
 
 .channel-name {
   display: block;
-  color: #eeeaf5;
+  color: #f0f2ff;
   font-size: clamp(8px, 1.3vw, 11px);
   font-weight: 800;
   letter-spacing: .4px;
@@ -197,12 +219,27 @@ input[type="range"]::-moz-range-thumb {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #454151;
+  background: #53617e;
 }
 
 .indicator span:first-child {
   background: var(--accent);
-  box-shadow: 0 0 6px var(--accent);
+  box-shadow: 0 0 7px var(--accent);
+}
+
+/* Independent light animation */
+@keyframes flicker {
+  0%, 100% { opacity: .3; }
+  30% { opacity: 1; }
+  45% { opacity: .5; }
+  70% { opacity: .95; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .led.on {
+    animation: flicker 1.4s ease-in-out infinite alternate;
+    animation-delay: calc(var(--delay) * -1s);
+  }
 }
 
 @media (max-width: 520px) {
@@ -224,6 +261,7 @@ input[type="range"]::-moz-range-thumb {
 }
 </style>
 </head>
+
 <body>
 <div class="console">
   <div class="channels" id="channels"></div>
@@ -239,8 +277,8 @@ const data = [
   {name:"EXPERIENTIAL", value:92}
 ];
 
-const colors = ["#f28bcb","#c5f477","#91aaff",
-                "#f28bcb","#c5f477","#91aaff"];
+const colors = ["#FF83D1","#C5F477","#83B5FF",
+                "#FF83D1","#C5F477","#83B5FF"];
 
 const container = document.getElementById("channels");
 
@@ -252,12 +290,14 @@ data.forEach((item, i) => {
   channel.innerHTML = `
     <div class="ch-number">CH 0${i+1}</div>
     <div class="control-area">
-      <div class="meter" aria-hidden="true">
-        ${Array.from({length:14}, () => '<span class="led"></span>').join("")}
+      <div class="meter">
+        ${Array.from({length:14}, (_,j) =>
+          `<span class="led" style="--delay:${(i*.31+j*.13).toFixed(2)}"></span>`
+        ).join("")}
       </div>
       <div class="slider-wrap">
-        <input type="range" min="0" max="100" value="${item.value}"
-          aria-label="${item.name} volume fader">
+        <input type="range" min="0" max="100"
+          value="${item.value}" aria-label="${item.name}">
       </div>
     </div>
     <span class="channel-name">${item.name}</span>
@@ -276,10 +316,9 @@ data.forEach((item, i) => {
     leds.forEach((led, index) => {
       const active = index >= leds.length - lit;
       led.classList.toggle("on", active);
-      led.style.setProperty("--led-color", colors[i]);
     });
 
-    value.textContent = amount;
+    value.textContent = amount + "%";
   }
 
   slider.addEventListener("input", update);
